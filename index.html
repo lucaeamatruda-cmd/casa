@@ -6,43 +6,43 @@
 <title>Casa</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0c0d10;color:#e8e6e1;font-family:"Helvetica Neue",Helvetica,sans-serif;padding:14px}
-.row{display:flex;flex-wrap:wrap}
-.col{flex:1 1 340px;padding:8px}
-.card{background:#15171c;border-radius:16px;padding:20px;margin-bottom:16px}
-#ora{font-size:120px;font-weight:100;line-height:1}
-#data,.min{color:#8d9099;font-size:20px}
-.big{font-size:64px;font-weight:200}
-.meta{display:flex}.meta>div{flex:1}
-#giorni{display:flex;margin-top:14px;text-align:center}#giorni div{flex:1;font-size:17px;line-height:1.5}
-input{width:100%;font-size:20px;padding:14px;border-radius:10px;border:0;background:#23262d;color:#fff;-webkit-appearance:none}
-button{font-size:17px;padding:10px 16px;margin:0 6px 8px 0;border:0;border-radius:20px;background:#23262d;color:#8d9099}
+html,body{height:100%;overflow:hidden;background:#0c0d10;color:#e8e6e1;font-family:"Helvetica Neue",Helvetica,sans-serif}
+#tela{position:absolute;left:50%;top:50%;width:1024px;height:740px}
+.card{position:absolute;background:#171a21;border-radius:18px;padding:14px 18px;overflow:hidden}
+#ora{font-weight:100;line-height:150px;height:150px;text-align:center;white-space:nowrap}
+#data{text-align:center;font-size:22px;color:#8d9099}
+.min{font-size:16px;color:#8d9099}
+.riga{display:flex;align-items:center}.f{flex:1;text-align:center}
+#icona{font-size:80px;margin-right:16px}#temp{font-size:66px;font-weight:200;margin-right:16px}
+.dato{font-size:18px;line-height:1.3}.dato b{display:block;font-size:28px;font-weight:400}
+.ico{font-size:36px;line-height:48px}
+input{font-size:19px;padding:9px 12px;border:0;border-radius:10px;background:#262a33;color:#fff;-webkit-appearance:none;width:100%}
+form{display:flex}form input{flex:1;margin-right:8px}
+button{font-size:16px;padding:8px 14px;margin-right:6px;border:0;border-radius:18px;background:#262a33;color:#aaa}
 button.on{background:#e0a458;color:#111}
-#news a{display:block;color:#e8e6e1;text-decoration:none;font-size:19px;line-height:1.35;padding:11px 0;border-top:1px solid #262930}
-#notte{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;color:#555;font-size:150px;font-weight:100;text-align:center;padding-top:30%}
-.add{display:flex}.add input{flex:1;margin-right:8px}
-#lista div{font-size:20px;padding:11px 0;border-bottom:1px solid #262930}
-.dot{width:36px;height:36px;border-radius:18px}.dot.on{border:3px solid #fff}
+#box{height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+#box a,#lista div{display:block;color:#e8e6e1;text-decoration:none;font-size:18px;line-height:1.3;padding:8px 0;border-top:1px solid #2a2e37}
+#opz{display:none;position:absolute;left:12px;top:12px;width:494px;height:200px;background:#20242d;border-radius:18px;padding:24px;z-index:2}
+#opz button{margin:0 8px 16px 0}.dot{width:44px;height:44px;border-radius:22px}.dot.on{border:3px solid #fff}
+#notte{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;color:#555;font-size:150px;font-weight:100;text-align:center;padding-top:30%;z-index:9}
 </style></head><body>
-<div class="row">
-<div class="col">
- <div class="card"><div id="ora">--:--</div><div id="data"></div>
- <div style="margin-top:14px"><button id="apri">Aspetto orologio</button><div id="opz" style="display:none"><div id="colori"></div><div id="misure"></div></div></div></div>
- <div class="card">
-  <div class="meta">
-   <div><div class="min" id="citta"></div><div class="big" id="temp">--°</div><div id="cielo">Carico…</div><div class="min" id="extra"></div></div>
-   <div><div class="min">In salone</div><div class="big">--°</div><div class="min">sensore da collegare</div></div>
-  </div>
-  <div class="min" id="vento" style="margin-top:12px"></div><div class="min" id="sole"></div><div class="min" id="ore"></div>
-  <div id="giorni"></div>
-  <form class="add" id="fc" style="margin-top:16px"><input id="nc" placeholder="Cambia località"><button>Cambia</button></form>
- </div>
+<div id="tela">
+<div class="card" style="left:12px;top:12px;width:494px;height:200px"><div id="ora">--:--</div><div id="data"></div><button id="apri" style="position:absolute;right:4px;top:10px">🎨</button></div>
+<div id="opz"><div id="colori"></div><div id="misure"></div><button id="chiudi">Chiudi</button></div>
+<div class="card" style="left:12px;top:224px;width:494px;height:238px">
+ <div class="min" id="citta"></div>
+ <div class="riga" style="height:96px"><span id="icona"></span><span id="temp">--°</span><div><div id="cielo" style="font-size:22px">Carico…</div><div class="min" id="extra"></div></div></div>
+ <div class="riga dato" style="margin-bottom:8px"><div class="f">💨 <span id="vento"></span></div></div>
+ <div class="riga min" style="margin-bottom:8px"><div class="f" id="sole"></div></div>
+ <form id="fc"><input id="nc" placeholder="Cambia località"><button>Cambia</button></form>
 </div>
-<div class="col">
- <div class="card"><form action="https://www.google.com/search" method="get" target="_blank"><input type="search" name="q" placeholder="Cerca su Google"></form></div>
- <div class="card"><form class="add" id="fl"><input id="voce" placeholder="Lista della spesa / messaggi"><button>Aggiungi</button></form><div id="lista"></div></div>
- <div class="card"><div id="tabs"></div><div id="news">Carico…</div></div>
+<div class="card" style="left:518px;top:12px;width:494px;height:66px;padding:12px 18px"><form action="https://www.google.com/search" target="_blank"><input type="search" name="q" placeholder="🔍 Cerca su Google"></form></div>
+<div class="card" style="left:518px;top:90px;width:494px;height:372px">
+ <div id="tabs"></div>
+ <div id="box"><div id="news">Carico…</div><div id="spesa" style="display:none"><form id="fl"><input id="voce" placeholder="Spesa o messaggio"><button>Aggiungi</button></form><div id="lista"></div></div></div>
 </div>
+<div class="card" style="left:12px;top:474px;width:1000px;height:132px;padding:8px"><div class="riga" id="ore"></div></div>
+<div class="card" style="left:12px;top:618px;width:1000px;height:110px;padding:8px"><div class="riga" id="giorni"></div></div>
 </div>
 <div id="notte"></div>
 <script>
@@ -77,27 +77,34 @@ function luna(){
  var N=['Luna nuova','Luna crescente','Primo quarto','Gibbosa crescente','Luna piena','Gibbosa calante','Ultimo quarto','Luna calante'];
  return N[Math.floor(e/29.53059*8+0.5)%8];
 }
+function icona(c,g){
+ if(c<2)return g?'☀️':'🌙'; if(c===2)return g?'⛅️':'☁️'; if(c===3)return '☁️';
+ if(c<50)return '🌫'; if(c<68)return '🌧'; if(c<78)return '❄️'; if(c<83)return '🌧'; if(c<87)return '❄️'; return '⛈';
+}
+var oraMeteo=-1;
 function meteo(){
- var p=luogo;
- el('citta').textContent=p.n+', fuori';
- leggi('https://api.open-meteo.com/v1/forecast?latitude='+p.a+'&longitude='+p.o+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=precipitation_probability&forecast_hours=6&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=5',function(j){
+ var p=luogo; oraMeteo=new Date().getHours();
+ el('citta').textContent=p.n;
+ leggi('https://api.open-meteo.com/v1/forecast?latitude='+p.a+'&longitude='+p.o+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,weather_code,precipitation_probability,is_day&forecast_hours=8&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=5',function(j){
   if(p!==luogo)return;
-  var c=j.current,d=j.daily,h='',o=[],i,g;
+  var c=j.current,d=j.daily,o=j.hourly,h='',i,g;
   var dir=['N','NE','E','SE','S','SO','O','NO'][Math.round(c.wind_direction_10m/45)%8];
   var bora=c.wind_direction_10m>=30&&c.wind_direction_10m<=90&&c.wind_gusts_10m>=40;
+  el('citta').textContent=p.n+' · aggiornato alle '+c.time.slice(11);
+  el('icona').textContent=icona(c.weather_code,c.is_day);
   el('temp').textContent=Math.round(c.temperature_2m)+'°';
   el('cielo').textContent=cielo(c.weather_code);
-  el('extra').textContent='Percepita '+Math.round(c.apparent_temperature)+'° · Umidità '+c.relative_humidity_2m+'%';
-  el('vento').textContent=(bora?'Bora! ':'Vento ')+dir+' '+Math.round(c.wind_speed_10m)+' km/h, raffiche '+Math.round(c.wind_gusts_10m);
-  el('sole').textContent='Alba '+d.sunrise[0].slice(11)+' · Tramonto '+d.sunset[0].slice(11)+' · '+luna();
-  for(i=0;i<j.hourly.time.length;i++)o.push(j.hourly.time[i].slice(11,13)+'h '+j.hourly.precipitation_probability[i]+'%');
-  el('ore').textContent='Pioggia: '+o.join('  ');
+  el('extra').textContent='Percepita '+Math.round(c.apparent_temperature)+'° · 💧 '+c.relative_humidity_2m+'%';
+  el('vento').textContent=(bora?'Bora ':'')+dir+' '+Math.round(c.wind_speed_10m)+' km/h · raffiche '+Math.round(c.wind_gusts_10m);
+  el('sole').textContent='🌅 '+d.sunrise[0].slice(11)+'   🌇 '+d.sunset[0].slice(11)+'   🌙 '+luna();
+  for(i=1;i<o.time.length;i++)h+='<div class="f">'+o.time[i].slice(11,16)+'<div class="ico">'+icona(o.weather_code[i],o.is_day[i])+'</div><b>'+Math.round(o.temperature_2m[i])+'°</b><div class="min">☔️ '+o.precipitation_probability[i]+'%</div></div>';
+  el('ore').innerHTML=h; h='';
   for(i=1;i<d.time.length;i++){
    g=new Date(d.time[i]+'T12:00:00Z').getUTCDay();
-   h+='<div><b>'+G[g].substr(0,3)+'</b><br>'+cielo(d.weather_code[i])+'<br>'+Math.round(d.temperature_2m_max[i])+'° / '+Math.round(d.temperature_2m_min[i])+'°</div>';
+   h+='<div class="f riga"><span class="ico" style="margin:0 10px 0 30px">'+icona(d.weather_code[i],1)+'</span><div style="text-align:left"><b>'+G[g]+'</b><br>'+Math.round(d.temperature_2m_max[i])+'° <span class="min">'+Math.round(d.temperature_2m_min[i])+'°</span></div></div>';
   }
   el('giorni').innerHTML=h;
- },function(){el('cielo').textContent='Meteo non raggiungibile'});
+ },function(){el('cielo').textContent='Meteo non raggiungibile';oraMeteo=-1});
 }
 el('fc').onsubmit=function(){
  var q=el('nc').value.trim(); if(!q)return false;
@@ -125,6 +132,7 @@ el('fl').onsubmit=function(){
  return false;
 };
 var stile=carica('stile',{c:'#e8e6e1',s:120});
+if(stile.s>140)stile.s=140;
 function aspetto(){
  el('ora').style.color=stile.c; el('ora').style.fontSize=stile.s+'px';
  [].forEach.call(el('colori').children,function(b){b.className=b.getAttribute('data-v')===stile.c?'dot on':'dot'});
@@ -139,8 +147,8 @@ function scegli(dove,k,v,testo){
  el(dove).appendChild(b);
 }
 ['#e8e6e1','#e0a458','#6fcf97','#5ab0f0','#f07070','#c58cf0'].forEach(function(c){scegli('colori','c',c,'')});
-[[80,'Piccolo'],[120,'Medio'],[170,'Grande']].forEach(function(m){scegli('misure','s',m[0],m[1])});
-el('apri').onclick=function(){el('opz').style.display=el('opz').style.display==='none'?'block':'none'};
+[[90,'Piccolo'],[120,'Medio'],[140,'Grande']].forEach(function(m){scegli('misure','s',m[0],m[1])});
+el('apri').onclick=function(){el('opz').style.display='block'};
 aspetto(); lista();
 var FONTI=[['Italia','https://www.ansa.it/sito/ansait_rss.xml'],
 ['Locali','https://www.ansa.it/friuliveneziagiulia/notizie/friuliveneziagiulia_rss.xml'],
@@ -148,14 +156,14 @@ var FONTI=[['Italia','https://www.ansa.it/sito/ansait_rss.xml'],
 var scelta=0,bottoni=[];
 function notizie(){
  var n=scelta,i;
- for(i=0;i<3;i++)bottoni[i].className=i===n?'on':'';
+ for(i=0;i<4;i++)bottoni[i].className=i===n?'on':'';
  function errore(){if(n===scelta)el('news').textContent='Notizie non disponibili'}
  leggi('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(FONTI[n][1]),function(j){
   if(n!==scelta)return;
   if(j.status!=='ok')return errore();
   var box=el('news'),k,a;
   box.innerHTML='';
-  for(k=0;k<j.items.length&&k<6;k++){
+  for(k=0;k<j.items.length&&k<8;k++){
    a=document.createElement('a');
    a.textContent=j.items[k].title;
    if(/^https?:/.test(j.items[k].link))a.href=j.items[k].link;
@@ -167,12 +175,22 @@ function notizie(){
 FONTI.forEach(function(f,i){
  var b=document.createElement('button');
  b.textContent=f[0];
- b.onclick=function(){scelta=i;el('news').textContent='Carico…';notizie()};
+ b.onclick=function(){scelta=i;mostra(false);el('news').textContent='Carico…';notizie()};
  el('tabs').appendChild(b); bottoni.push(b);
 });
+var bl=document.createElement('button');bl.textContent='Lista';el('tabs').appendChild(bl);bottoni.push(bl);
+function mostra(l){el('news').style.display=l?'none':'block';el('spesa').style.display=l?'block':'none'}
+bl.onclick=function(){var i;scelta=3;for(i=0;i<4;i++)bottoni[i].className=i===3?'on':'';mostra(true)};
+el('chiudi').onclick=function(){el('opz').style.display='none'};
+function adatta(){
+ var k=Math.min(window.innerWidth/1024,window.innerHeight/740),t='translate(-50%,-50%) scale('+k+')';
+ el('tela').style.webkitTransform=t; el('tela').style.transform=t;
+}
+window.onresize=adatta; adatta();
+document.addEventListener('visibilitychange',function(){if(!document.hidden){orologio();meteo();if(scelta<3)notizie()}});
 orologio();meteo();notizie();
-setInterval(orologio,5000);
+setInterval(function(){orologio();if(new Date().getHours()!==oraMeteo)meteo()},5000);
 setInterval(meteo,900000);
-setInterval(notizie,1800000);
+setInterval(function(){if(scelta<3)notizie()},1800000);
 </script>
 </body></html>
